@@ -13,14 +13,47 @@ timeNowDiv.innerHTML = formattedTime
 // The key is new as of 2026-12-05, so the count starts from 0.
 const VISITOR_COUNTER_URL = "https://abacus.jasoncameron.dev/hit/pf-site-7q4x/visits-20261205";
 
-fetch(VISITOR_COUNTER_URL)
+const visitorCountReady = fetch(VISITOR_COUNTER_URL)
     .then(res => res.ok ? res.json() : Promise.reject(res.status))
     .then(data => {
         document.getElementById("visitorCount").textContent = Number(data.value).toLocaleString();
+        return data.value;
     })
     .catch(() => {
         document.getElementById("visitorCount").textContent = "—";
+        return null;
     });
+
+// Visit Email Notification
+// Emails the site owner through FormSubmit when someone visits.
+// Sent once per browser tab session, so refreshes don't send repeat emails.
+// FormSubmit sends an activation link to this address the first time; nothing is delivered until it's clicked.
+const VISIT_NOTIFY_URL = "https://formsubmit.co/ajax/jericho.santoniax@gmail.com";
+
+function sendVisitEmail(visitNumber) {
+    if (sessionStorage.getItem("visitEmailSent")) return;
+    sessionStorage.setItem("visitEmailSent", "1");
+
+    const now = new Date();
+    fetch(VISIT_NOTIFY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+            _subject: "New portfolio visit" + (visitNumber ? " (#" + visitNumber + ")" : ""),
+            _template: "table",
+            "Visit number": visitNumber ?? "unknown",
+            "Time (Philippines)": now.toLocaleString("en-PH", { timeZone: "Asia/Manila" }),
+            "Visitor time zone": Intl.DateTimeFormat().resolvedOptions().timeZone,
+            "Page": location.href,
+            "Came from": document.referrer || "Direct visit",
+            "Browser": navigator.userAgent,
+            "Language": navigator.language,
+            "Screen": screen.width + "x" + screen.height
+        })
+    }).catch(() => sessionStorage.removeItem("visitEmailSent"));
+}
+
+visitorCountReady.then(sendVisitEmail);
 
 // Popup Form
 
