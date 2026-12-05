@@ -8,6 +8,20 @@ const timeNowDiv = document.getElementById("timeNow")
 
 timeNowDiv.innerHTML = formattedTime
 
+// Visitor Counter
+// Every page load adds 1 to a shared counter (Abacus counter API).
+// The key is new as of 2026-12-05, so the count starts from 0.
+const VISITOR_COUNTER_URL = "https://abacus.jasoncameron.dev/hit/pf-site-7q4x/visits-20261205";
+
+fetch(VISITOR_COUNTER_URL)
+    .then(res => res.ok ? res.json() : Promise.reject(res.status))
+    .then(data => {
+        document.getElementById("visitorCount").textContent = Number(data.value).toLocaleString();
+    })
+    .catch(() => {
+        document.getElementById("visitorCount").textContent = "—";
+    });
+
 // Popup Form
 
 

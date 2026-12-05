@@ -66,6 +66,66 @@ summary {
     z-index: 30;
   }
 
+  /* Visitor Counter: change display to block to show it */
+  #visitorCounter {
+    display: none;
+    padding: 2.5rem 1rem 3.5rem;
+  }
+
+  .visitor-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 1rem 2.25rem 1rem 1rem;
+    border: 2px solid #000;
+    border-radius: 9999px;
+    background-color: #fff;
+    box-shadow: 6px 6px 0 rgb(168 85 247);
+  }
+
+  .visitor-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    flex-shrink: 0;
+    border: 2px solid #000;
+    border-radius: 9999px;
+    background-color: rgb(163 230 53);
+    font-size: 1.5rem;
+  }
+
+  .visitor-text {
+    text-align: left;
+    line-height: 1.2;
+  }
+
+  .visitor-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .visitor-label span,
+  .visitor-count {
+    color: rgb(168 85 247);
+  }
+
+  .visitor-count {
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visitor-since {
+    font-size: 0.75rem;
+    color: rgb(107 114 128);
+  }
+
   .mobileNav {
     z-index: 40;
   }
