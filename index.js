@@ -64,7 +64,6 @@ function scrollToAppDev() {
 }
 
 function showImage(element) {
-    alert('sdas');
     var modal = document.getElementById('imageModal');
     var fullImage = document.getElementById('fullImage');
     var previewImage = element.querySelector('img');
